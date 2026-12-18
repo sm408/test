@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubham Maurya</title>
+<meta name="claude:search" content="A personal portfolio website for a data engineer and senior data analyst. Visitors read an introduction, work experience, skills and side projects, and find links to GitHub and LinkedIn. It has a fixed left sidebar with section navigation, a drawn data-pipeline illustration and a scrolling right column, in the style of a developer portfolio or online CV.">
+<meta name="description" content="Shubham Maurya, data engineer and senior data analyst in Gurugram. Production Python and R pipelines on financial data, data quality frameworks, and side projects in market research and developer tools.">
+<meta property="og:title" content="Shubham Maurya, data engineer and senior data analyst">
+<meta property="og:description" content="Production Python and R pipelines on financial data, data quality, and the tools around them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shubhammaurya.co.in/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e3120b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3ESM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--muted:light-dark(#55606a,#9aabb5);
+--panel:light-dark(#e3ecf0,#17242b);--line:light-dark(#d3dde2,#243640);
+--red:light-dark(#e3120b,#ff4a3d);--slate:light-dark(#2e6f8e,#7fb6d0);
+--serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p,ul,ol{margin:0}
+.tab{height:6px;background:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+aside{position:sticky;top:0;height:100vh;padding:64px 0 40px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+h1{font:600 clamp(40px,5vw,52px)/1.05 var(--serif);letter-spacing:-.01em}
+.role{margin-top:12px;font-size:18px;font-weight:500}
+.lede{margin-top:12px;color:var(--muted);max-width:30em}
+svg.pipe{width:100%;height:auto;margin-top:28px;display:block}
+.pipe rect{fill:var(--panel);stroke:var(--line)}
+.pipe .hot{fill:var(--red);stroke:none}
+.pipe text{font:500 12px var(--sans);fill:var(--ink)}
+.pipe .w{fill:#fff}
+.pipe path{stroke:var(--slate);stroke-width:2;fill:none}
+.pipe .flow{stroke-dasharray:4 8;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+nav ul{list-style:none;padding:0;margin-top:28px;display:grid;gap:2px}
+nav a{display:flex;align-items:center;gap:12px;padding:8px 0;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
+nav a::before{content:"";height:2px;width:24px;background:currentColor;transition:width .2s}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a.on::before{width:56px;background:var(--red)}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
+.links a{text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.links a:hover{color:var(--red)}
+.links svg{width:20px;height:20px;fill:currentColor}
+main{padding:64px 0 80px}
+section{padding-bottom:72px;border-bottom:1px solid var(--line);margin-bottom:56px}
+section:last-of-type{border:0}
+h2{font:600 30px/1.1 var(--serif);margin-bottom:24px}
+h2 small{display:block;font:500 14px var(--sans);color:var(--red);margin-bottom:8px}
+#about p{margin-bottom:16px;font-size:17px;max-width:38em}
+#about strong{font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.fig{background:var(--panel);padding:18px 16px;border-top:3px solid var(--red)}
+.fig b{display:block;font:600 34px/1 var(--serif)}
+.fig span{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.4}
+.job{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{font-size:13px;color:var(--muted);padding-top:3px}
+h3{font-size:17px;font-weight:600;line-height:1.35}
+h3 em{font-style:normal;color:var(--muted);font-weight:500}
+.job ul{padding-left:18px;margin-top:8px;color:var(--muted);font-size:15px;display:grid;gap:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin-top:12px}
+.tags li{font-size:13px;font-weight:500;padding:3px 10px;background:var(--panel);color:var(--slate)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 28px}
+.skills h3{font-size:15px;margin-bottom:6px}
+.skills p{color:var(--muted);font-size:15px}
+.proj{display:grid;gap:14px}
+.card{background:var(--panel);padding:22px;display:grid;gap:8px}
+.card .k{font-size:13px;color:var(--red);font-weight:500}
+.card p{color:var(--muted);font-size:15px}
+.edu p{color:var(--muted);font-size:15px;margin-top:4px}
+.edu div+div{margin-top:18px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;margin-top:20px}
+.cta:hover{filter:brightness(1.08)}
+.mail{margin-top:12px;color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:13px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:900px){
+.wrap{display:block}
+aside{position:static;height:auto;padding:44px 0 8px}
+nav{display:none}
+main{padding:40px 0 56px}
+.job{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:480px){.figs{grid-template-columns:1fr}.fig{display:flex;align-items:baseline;gap:12px}.fig span{margin:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="tab"></div>
+<div class="wrap">
+<aside>
+<div>
+<h1>Shubham Maurya</h1>
+<p class="role">Data engineer and senior data analyst</p>
+<p class="lede">I build dependable Python and R pipelines for financial data, and the quality checks that keep the numbers honest.</p>
+<svg class="pipe" viewBox="0 0 400 150" role="img" aria-label="A data pipeline drawn as boxes: sources flow into validation, then Parquet, then a warehouse, with a quality gate">
+<path d="M84 40 H112 M84 110 H100 Q112 110 112 98 V52"/>
+<path class="flow" d="M84 40 H112 M84 110 H100 Q112 110 112 98 V52"/>
+<path d="M196 75 H222 M300 75 H322"/>
+<path class="flow" d="M196 75 H222 M300 75 H322"/>
+<rect x="4" y="22" width="80" height="36" rx="4"/><text x="44" y="45" text-anchor="middle">APIs</text>
+<rect x="4" y="92" width="80" height="36" rx="4"/><text x="44" y="115" text-anchor="middle">Market data</text>
+<rect x="112" y="52" width="84" height="46" rx="4" class="hot"/><text x="154" y="73" text-anchor="middle" class="w">Validate</text><text x="154" y="89" text-anchor="middle" class="w">quality gate</text>
+<rect x="222" y="52" width="78" height="46" rx="4"/><text x="261" y="80" text-anchor="middle">Parquet</text>
+<rect x="322" y="52" width="74" height="46" rx="4"/><text x="359" y="73" text-anchor="middle">Facts &amp;</text><text x="359" y="89" text-anchor="middle">dims</text>
+</svg>
+<nav aria-label="Sections"><ul>
+<li><a href="#about" class="on">About</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul></nav>
+</div>
+<div class="links">
+<a href="https://github.com/sm408" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+<a href="https://www.linkedin.com/in/-shubham" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+</div>
+</aside>
+
+<main>
+<section id="about">
+<h2><small>About</small>Pipelines you can trust, numbers you can trace.</h2>
+<p>I'm a <strong>Senior Data Analyst at Galytix</strong> in Gurugram, where I own production R and Python pipelines that feed financial analytics workflows. I ship changes end to end, from a shared Git repo through Azure Pipelines and across dev, UAT and prod.</p>
+<p>Most of my work is about data quality: validation frameworks, schema and business-rule checks, and automation that turns slow manual steps into a quick verification. Outside work I build data platforms and research tools of my own, from a PySpark and Airflow batch platform to a market-signal research engine.</p>
+<div class="figs">
+<div class="fig"><b>30+</b><span>APIs covered by validation frameworks I built</span></div>
+<div class="fig"><b>10x</b><span>companies in a reporting pipeline, same runtime</span></div>
+<div class="fig"><b>2.25x</b><span>daily release throughput after automation</span></div>
+</div>
+</section>
+
+<section id="experience">
+<h2><small>Experience</small>Three years at Galytix, from intern to senior analyst.</h2>
+<div class="job"><div class="when">Jan 2026 to now</div><div>
+<h3>Senior Data Analyst <em>· Galytix Analytics</em></h3>
+<ul>
+<li>Own and maintain production R and Python pipelines feeding internal financial analytics, shipped through Azure Pipelines.</li>
+<li>Automated a manual multi-API release update across deeply nested JSON, cutting per-record effort from 25 to 30 minutes to a 3 to 5 minute check.</li>
+<li>Lead Python services and Streamlit tools used by 20+ stakeholders, and scaled a reporting pipeline from 5 to 50 companies at a steady five-minute runtime.</li>
+</ul>
+<ul class="tags"><li>Python</li><li>R</li><li>Azure Pipelines</li><li>Streamlit</li></ul>
+</div></div>
+<div class="job"><div class="when">Jun 2024 to Dec 2025</div><div>
+<h3>Data Analyst <em>· Galytix Analytics</em></h3>
+<ul>
+<li>Designed API validation and data quality frameworks across 30+ APIs with Python and Postman, reducing production data discrepancies.</li>
+<li>Acted as QA and release liaison across backend, frontend and R pipeline teams over dev, UAT and prod, including sole R pipeline and QA cover on a 250+ ticket release.</li>
+<li>Replaced manual reporting with Python automation using Pandas, Requests and openpyxl.</li>
+</ul>
+<ul class="tags"><li>Postman</li><li>Pandas</li><li>Azure Boards</li><li>QA</li></ul>
+</div></div>
+<div class="job"><div class="when">Dec 2023 to Jun 2024</div><div>
+<h3>Data Analyst Intern <em>· Galytix Analytics</em></h3>
+<ul>
+<li>Standardised company-level financial data for insurance clients with Excel VBA and Python, and built a macro that cut a five-times-daily task from a minute to three seconds for a 30-analyst team.</li>
+</ul>
+<ul class="tags"><li>VBA</li><li>Python</li><li>Financial data</li></ul>
+</div></div>
+</section>
+
+<section id="projects">
+<h2><small>Projects</small>Things I build when nobody asks.</h2>
+<div class="proj">
+<div class="card"><span class="k">Data platform · completed</span><h3>DelhiPulse, an urban mobility data platform</h3>
+<p>A reproducible batch platform with a raw landing zone, schema-driven PySpark validation, partitioned Parquet and Snowflake fact and dimension tables. Airflow runs it with retries, load auditing and a quality gate that stops bad data, benchmarked at 100K and 1M events.</p>
+<ul class="tags"><li>PySpark</li><li>Airflow</li><li>Snowflake</li><li>Parquet</li><li>Docker</li></ul></div>
+<div class="card"><span class="k">Market research · personal</span><h3>Scalpll, an alpha-signal research platform</h3>
+<p>A governed, multi-strategy signal research platform on Kite Connect market data, with a signal-governance layer and a risk engine. Its validation pipeline covers Monte Carlo robustness, walk-forward analysis, deflated Sharpe ratio and cost-aware backtesting.</p>
+<ul class="tags"><li>C# / .NET</li><li>Python</li><li>Backtesting</li></ul></div>
+<div class="card"><span class="k">Developer tool · in progress</span><h3>sclpl, a pipeline runner for HTTP APIs</h3>
+<p>A command-line runner that resolves a workflow's dependency graph and writes results to CSV, JSON, Parquet, Excel or SQLite. A ground-up rewrite fixed four design flaws in the earlier version.</p>
+<ul class="tags"><li>Python</li><li>httpx</li><li>typer</li><li>pydantic</li></ul></div>
+<div class="card"><span class="k">Developer tool · personal</span><h3>PyPostman, a local API client</h3>
+<p>A Postman-style API client built with NiceGUI that runs on your own machine, with async batch runs, OAuth2, a CSV batch runner, Postman and OpenAPI importers and SQLite storage.</p>
+<ul class="tags"><li>Python</li><li>NiceGUI</li><li>SQLite</li></ul></div>
+</div>
+</section>
+
+<section id="skills">
+<h2><small>Skills</small>The tools I reach for.</h2>
+<div class="skills">
+<div><h3>Languages</h3><p>Python, SQL, R, Bash, VBA</p></div>
+<div><h3>Data engineering</h3><p>ETL and ELT, PySpark, Airflow, Pandas, Dask, Polars, Parquet, multi-API ingestion</p></div>
+<div><h3>Modelling and databases</h3><p>Fact and dimension models, Snowflake, PostgreSQL, MySQL, SQLite</p></div>
+<div><h3>Data quality</h3><p>Validation frameworks, schema and business-rule checks, Postman, release QA</p></div>
+<div><h3>Cloud and DevOps</h3><p>Docker, Git, CI/CD, Azure DevOps, Azure Blob Storage</p></div>
+<div><h3>Markets and analytics</h3><p>Kite Connect, backtesting, Monte Carlo and walk-forward validation, Streamlit, Power BI</p></div>
+</div>
+</section>
+
+<section id="education" class="edu">
+<h2><small>Education</small>Management by degree, engineering by choice.</h2>
+<div><h3>Shiv Nadar University, Delhi NCR</h3><p>Bachelor of Management Studies with a minor in Computer Science Engineering, 2020 to 2024</p></div>
+<div><h3>Honours</h3><p>All India Rank 2, Intellectual Property Talent Search Examination. Coursera courses in qualitative and quantitative research.</p></div>
+</section>
+
+<section id="contact">
+<h2><small>Contact</small>Let's talk about data.</h2>
+<p>I'm open to data engineering and senior analyst roles, and happy to talk pipelines, data quality or market data. LinkedIn is the quickest way to reach me.</p>
+<a class="cta" href="https://www.linkedin.com/in/-shubham" rel="noopener">Message me on LinkedIn</a>
+<p class="mail">Or find my code on <a href="https://github.com/sm408" rel="noopener">GitHub</a>.</p>
+</section>
+<footer>© 2026 Shubham Maurya. Hand-written HTML and CSS.</footer>
+</main>
+</div>
+<script>
+{
+const links=[...document.querySelectorAll('nav a')];
+const secs=[...document.querySelectorAll('main section')].filter(s=>links.some(a=>a.hash==='#'+s.id));
+const upd=()=>{let cur=secs[0].id;const y=scrollY+innerHeight*.35;
+for(const s of secs)if(s.offsetTop<=y)cur=s.id;
+if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=secs[secs.length-1].id;
+for(const a of links)a.classList.toggle('on',a.hash==='#'+cur)};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+}
+</script>
+</body>
+</html>
