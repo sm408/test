@@ -103,7 +103,7 @@ a{color:var(--paper)}
 import { unlock, lock, readDays, writeDays } from "./core.js";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const MAX = 1400, Q = 0.78, LIMIT = 22 * 1024 * 1024, KEY = "ftoAddLastSaved";
+const MAX = 1280, TARGET = 200 * 1024, LIMIT = 22 * 1024 * 1024, KEY = "ftoAddLastSaved";
 let shell = "", inner = "", pass = "", data = null, undo = null;
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -128,7 +128,9 @@ const start = async html => {
       $("alt").classList.remove("hide");
     }
     for (const id of ["s2", "s3", "s4"]) $(id).classList.remove("hide");
-    $("date").value = today(); fillTitle(); draw();
+    const h = decodeURIComponent(location.hash.slice(1));
+    $("date").value = /^\d{4}-\d{2}-\d{2}$/.test(h) ? h : today(); fillTitle(); draw();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(h)) $("s3").scrollIntoView({ block: "start" });
   } catch (e) {
     st.textContent = e.message === "wrong" ? "That's not the passphrase. Try again." : e.message === "nodays" ? "This page is an older version without days. Ask for the updated page first." : "That doesn't look like the locked page.";
   } finally { $("open").disabled = false; }
@@ -175,15 +177,33 @@ $("days").addEventListener("input", e => { const t = e.target.dataset.t; if (t !
 const fillTitle = () => { const d = data?.days.find(x => x.date === $("date").value); $("title").value = d ? d.title || "" : ""; };
 $("date").addEventListener("change", fillTitle);
 
+/* Shrinks every photo to about 200 KB: at most 1280 px on the long side, WebP where the phone can make it, JPEG otherwise.
+   Drawing it again also drops the photo's hidden details, such as where it was taken. */
+const bytes = u => Math.round((u.length - u.indexOf(",") - 1) * 0.75);
+const encode = c => {
+  for (const [type, qs] of [["image/webp", [0.74, 0.64, 0.54, 0.45]], ["image/jpeg", [0.78, 0.68, 0.58, 0.48]]]) {
+    if (!c.toDataURL(type, qs[0]).startsWith(`data:${type}`)) continue;
+    let u = "";
+    for (const q of qs) { u = c.toDataURL(type, q); if (bytes(u) <= TARGET) break; }
+    return u;
+  }
+  return c.toDataURL("image/jpeg", 0.6);
+};
 const shrink = async file => {
   let img;
   try { img = await createImageBitmap(file, { imageOrientation: "from-image" }); }
   catch { img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); }); }
-  const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight, k = Math.min(1, MAX / Math.max(w, h));
-  const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
-  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+  let u = "";
+  for (const side of [MAX, 1024, 820]) {
+    const k = Math.min(1, side / Math.max(w, h)), c = document.createElement("canvas");
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    u = encode(c);
+    if (bytes(u) <= TARGET * 1.15) break;
+  }
   img.close?.();
-  return c.toDataURL("image/jpeg", Q);
+  return u;
 };
 
 $("add").addEventListener("click", async () => {
@@ -191,16 +211,16 @@ $("add").addEventListener("click", async () => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { st.textContent = "Pick a day first."; return; }
   if (!files.length) { st.textContent = "Pick at least one photo."; return; }
   $("add").disabled = true;
-  const out = []; let bad = 0;
+  const out = []; let bad = 0, before = 0, after = 0;
   for (let i = 0; i < files.length; i++) {
-    st.textContent = `Getting photo ${i + 1} of ${files.length} ready…`;
-    try { out.push(await shrink(files[i])); } catch { bad++; }
+    st.textContent = `Shrinking photo ${i + 1} of ${files.length}…`;
+    try { const u = await shrink(files[i]); out.push(u); before += files[i].size; after += bytes(u); } catch { bad++; }
   }
   let d = data.days.find(x => x.date === date);
   if (!d) { d = { date, title: "", photos: [] }; data.days.push(d); }
   d.title = $("title").value.trim() || d.title;
   d.photos.push(...out); undo = null;
-  st.textContent = `Added ${out.length} photo${out.length === 1 ? "" : "s"} to ${longDate(date)}.` + (bad ? ` ${bad} couldn't be read, so try them as JPEG.` : "");
+  st.textContent = `Added ${out.length} photo${out.length === 1 ? "" : "s"} to ${longDate(date)}` + (out.length ? `, shrunk from ${mb(before)} to ${mb(after)}.` : ".") + (bad ? ` ${bad} couldn't be read, so try them as JPEG.` : "");
   $("pics").value = ""; $("add").disabled = false; draw();
 });
 
