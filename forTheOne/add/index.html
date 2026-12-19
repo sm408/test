@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Add photos</title>
+<script>if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace("https://" + location.host + location.pathname);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky1:#4a0d1e;--sky2:#2a0611;--paper:#fff6f2;--blush:#ffe1dc;--red:#e8304a;--line:rgba(255,225,220,.28)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--sky2),var(--sky1) 70%) fixed;color:var(--paper);font:16px/1.55 Figtree,system-ui,sans-serif}
+main{width:min(100%,640px);margin:0 auto;padding:28px 16px 60px}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0}
+h2{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 4px}
+p{margin:8px 0 0;color:var(--blush)}
+section{margin-top:22px;background:rgba(255,246,242,.07);border:1px solid var(--line);border-radius:18px;padding:18px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=password],input[type=text],input[type=date]{width:100%;font:inherit;font-size:16px;min-height:50px;padding:0 16px;border-radius:12px;border:2px solid transparent;background:var(--paper);color:#4a0d1e}
+input[type=file]{width:100%;font:inherit;font-size:15px;color:var(--blush)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+button{font:inherit;font-weight:600;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--paper);color:#4a0d1e;cursor:pointer;margin-top:14px}
+button.quiet{background:transparent;color:var(--paper);border:2px solid var(--paper)}
+button[disabled]{opacity:.6;cursor:progress}
+.status{min-height:1.5em;font-weight:600;margin-top:12px;color:var(--paper)}
+.warn{color:#ffd84d}
+.day{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.day:first-child{border:0;margin:0;padding:0}
+.day b{display:block}
+.day input[type=text]{min-height:44px;margin-top:6px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.th{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:rgba(255,246,242,.1)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:4px;right:4px;margin:0;min-height:0;width:32px;height:32px;padding:0;border-radius:50%;background:rgba(42,6,17,.85);color:var(--paper);font-size:18px;line-height:1}
+.empty{color:var(--blush);font-size:14px;margin-top:6px}
+ol{margin:10px 0 0;padding-left:22px}
+ol li{margin-top:6px}
+a{color:var(--paper)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Add photos to our page</h1>
+  <p>Everything happens on this phone. Your photos and passphrase never leave it, until you upload the new page to GitHub yourself.</p>
+
+  <section id="s1">
+    <h2>1. Open the page</h2>
+    <label for="pw">Passphrase</label>
+    <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="open">Open</button>
+    <div class="status" id="st1" role="status" aria-live="polite"></div>
+    <div id="alt" class="hide">
+      <label for="file">Or pick a copy of index.html you saved</label>
+      <input id="file" type="file" accept=".html,text/html">
+    </div>
+  </section>
+
+  <section id="s2" class="hide">
+    <h2>2. Your days</h2>
+    <p>Tap × to take a photo out. You can change a day's words here too.</p>
+    <div id="days"></div>
+    <div class="status" id="st2" aria-live="polite"></div>
+  </section>
+
+  <section id="s3" class="hide">
+    <h2>3. Add photos</h2>
+    <label for="date">Day</label>
+    <input id="date" type="date">
+    <label for="title">A few words about this day (optional)</label>
+    <input id="title" type="text" maxlength="80" placeholder="Coffee and a long walk">
+    <label for="pics">Photos</label>
+    <input id="pics" type="file" accept="image/*" multiple>
+    <button id="add">Add to this day</button>
+    <div class="status" id="st3" aria-live="polite"></div>
+  </section>
+
+  <section id="s4" class="hide">
+    <h2>4. Save the new page</h2>
+    <label for="np">New passphrase (optional, leave empty to keep the current one)</label>
+    <input id="np" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+    <label for="np2">Type the new passphrase again</label>
+    <input id="np2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+    <button id="save">Save the new page</button>
+    <div class="status" id="st4" role="status" aria-live="polite"></div>
+    <div id="next" class="hide">
+      <p>Now put it live:</p>
+      <ol>
+        <li>Check that the file in your Downloads is called exactly <b>index.html</b>. If your phone named it something like index (1).html, rename it first.</li>
+        <li>Open <a href="https://github.com/sm408/test/upload/main/forTheOne" target="_blank" rel="noopener">the upload page for your forTheOne folder</a> on GitHub.</li>
+        <li>Tap <b>choose your files</b> and pick index.html.</li>
+        <li>Tap <b>Commit changes</b>.</li>
+      </ol>
+      <p>The page updates a minute or two later. Wait for that before adding more photos here, so this tool opens the newest version.</p>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { unlock, lock, readDays, writeDays } from "./core.js";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const MAX = 1400, Q = 0.78, LIMIT = 22 * 1024 * 1024, KEY = "ftoAddLastSaved";
+let shell = "", inner = "", pass = "", data = null, undo = null;
+
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const longDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }); };
+const mb = n => (n / 1048576).toFixed(1) + " MB";
+const lastSaved = () => { try { return localStorage.getItem(KEY) || ""; } catch { return ""; } };
+
+const start = async html => {
+  const st = $("st1");
+  if (!window.crypto?.subtle) { st.textContent = "Open this tool with https:// at the start of the address."; return; }
+  pass = $("pw").value;
+  if (!pass.trim()) { st.textContent = "Type the passphrase first."; $("pw").focus(); return; }
+  $("open").disabled = true; st.textContent = "Opening… this takes a few seconds.";
+  try {
+    inner = await unlock(html, pass);
+    data = readDays(inner);
+    shell = html;
+    const saved = lastSaved();
+    st.textContent = "Opened.";
+    if (saved && data.updated && data.updated < saved) {
+      st.innerHTML = `<span class="warn">This looks older than the last page you saved here. If you uploaded it in the last few minutes, wait a minute and tap Open again, or pick the file you saved.</span>`;
+      $("alt").classList.remove("hide");
+    }
+    for (const id of ["s2", "s3", "s4"]) $(id).classList.remove("hide");
+    $("date").value = today(); fillTitle(); draw();
+  } catch (e) {
+    st.textContent = e.message === "wrong" ? "That's not the passphrase. Try again." : e.message === "nodays" ? "This page is an older version without days. Ask for the updated page first." : "That doesn't look like the locked page.";
+  } finally { $("open").disabled = false; }
+};
+
+$("open").addEventListener("click", async () => {
+  $("st1").textContent = "Getting the current page…";
+  try {
+    const r = await fetch(`../index.html?t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) throw 0;
+    await start(await r.text());
+  } catch {
+    $("st1").textContent = "I couldn't get the live page. Pick a saved copy of index.html below.";
+    $("alt").classList.remove("hide");
+  }
+});
+$("pw").addEventListener("keydown", e => { if (e.key === "Enter") $("open").click(); });
+$("file").addEventListener("change", async () => { const f = $("file").files[0]; if (f) await start(await f.text()); });
+
+const draw = () => {
+  const days = [...data.days].sort((a, b) => (a.date < b.date ? -1 : 1));
+  data.days = days;
+  $("days").innerHTML = days.length ? days.map((d, i) => `<div class="day"><b>${esc(longDate(d.date))}</b>
+      <input type="text" maxlength="80" data-t="${i}" value="${esc(d.title || "")}" aria-label="Words for ${esc(longDate(d.date))}" placeholder="A few words about this day">
+      ${d.photos.length ? `<div class="thumbs">${d.photos.map((u, k) => `<div class="th"><img src="${u}" alt=""><button data-d="${i}" data-k="${k}" aria-label="Take out photo ${k + 1}">×</button></div>`).join("")}</div>` : `<p class="empty">No photos yet.${` <button class="quiet" data-rm="${i}" style="min-height:40px;margin:0 0 0 8px">Remove this day</button>`}</p>`}
+    </div>`).join("") : `<p class="empty">No days yet.</p>`;
+  const total = days.reduce((n, d) => n + d.photos.length, 0);
+  $("st2").innerHTML = (undo ? `<button class="quiet" id="undo" style="min-height:40px;margin:0 12px 0 0">Undo</button>` : "") + `${total} photo${total === 1 ? "" : "s"} in all.`;
+  $("undo")?.addEventListener("click", () => { const u = undo; undo = null; u(); draw(); });
+};
+
+$("days").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.k !== undefined) {
+    const d = data.days[+b.dataset.d], k = +b.dataset.k, [u] = d.photos.splice(k, 1);
+    undo = () => d.photos.splice(k, 0, u); draw();
+  } else if (b.dataset.rm !== undefined) {
+    const i = +b.dataset.rm, [d] = data.days.splice(i, 1);
+    undo = () => data.days.splice(i, 0, d); draw();
+  }
+});
+$("days").addEventListener("input", e => { const t = e.target.dataset.t; if (t !== undefined) data.days[+t].title = e.target.value; });
+
+const fillTitle = () => { const d = data?.days.find(x => x.date === $("date").value); $("title").value = d ? d.title || "" : ""; };
+$("date").addEventListener("change", fillTitle);
+
+const shrink = async file => {
+  let img;
+  try { img = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch { img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); }); }
+  const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight, k = Math.min(1, MAX / Math.max(w, h));
+  const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  img.close?.();
+  return c.toDataURL("image/jpeg", Q);
+};
+
+$("add").addEventListener("click", async () => {
+  const st = $("st3"), files = [...$("pics").files], date = $("date").value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { st.textContent = "Pick a day first."; return; }
+  if (!files.length) { st.textContent = "Pick at least one photo."; return; }
+  $("add").disabled = true;
+  const out = []; let bad = 0;
+  for (let i = 0; i < files.length; i++) {
+    st.textContent = `Getting photo ${i + 1} of ${files.length} ready…`;
+    try { out.push(await shrink(files[i])); } catch { bad++; }
+  }
+  let d = data.days.find(x => x.date === date);
+  if (!d) { d = { date, title: "", photos: [] }; data.days.push(d); }
+  d.title = $("title").value.trim() || d.title;
+  d.photos.push(...out); undo = null;
+  st.textContent = `Added ${out.length} photo${out.length === 1 ? "" : "s"} to ${longDate(date)}.` + (bad ? ` ${bad} couldn't be read, so try them as JPEG.` : "");
+  $("pics").value = ""; $("add").disabled = false; draw();
+});
+
+$("save").addEventListener("click", async () => {
+  const st = $("st4"), np = $("np").value, np2 = $("np2").value;
+  if (np || np2) {
+    if (np !== np2) { st.textContent = "The two new passphrases don't match."; return; }
+    if (np.trim().length < 4) { st.textContent = "Make the new passphrase a little longer."; return; }
+  }
+  $("save").disabled = true; st.textContent = "Locking the page… this takes a few seconds.";
+  try {
+    data.updated = new Date().toISOString();
+    const html = await lock(shell, writeDays(inner, data), np || pass);
+    await unlock(html, np || pass); // check it opens before handing it over
+    const blob = new Blob([html], { type: "text/html" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "index.html"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    try { localStorage.setItem(KEY, data.updated); } catch {}
+    shell = html; inner = writeDays(inner, data); if (np) pass = np;
+    st.innerHTML = `Saved index.html (${mb(blob.size)}) to your Downloads.` + (blob.size > LIMIT ? ` <span class="warn">That's close to GitHub's 25 MB upload limit. Take out a few photos before adding more.</span>` : "");
+    $("next").classList.remove("hide");
+  } catch { st.textContent = "Something went wrong while locking. Nothing was saved, so try again."; }
+  finally { $("save").disabled = false; $("np").value = $("np2").value = ""; }
+});
+</script>
+</body>
+</html>
