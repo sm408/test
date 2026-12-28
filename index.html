@@ -72,6 +72,7 @@ section{margin-bottom:64px;scroll-margin-top:64px}
 .item:hover h3,.item a:focus-visible h3{color:var(--acc)}
 .item h3 .ar{display:inline-block;margin-left:4px;transition:transform .15s;font-size:14px}
 .item:hover h3 .ar{transform:translate(2px,-2px)}
+.item h3 a::after{content:"";position:absolute;inset:-16px -24px;z-index:1}
 .item h3 .sub{display:block;color:var(--dim);font-weight:400}
 .item p{margin-top:8px;font-size:14px;line-height:1.6}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -169,7 +170,7 @@ api:'<rect width="200" height="110" fill="#1e293b"/><rect x="16" y="18" width="1
 const projs=[
 {art:'pipe',title:'DelhiPulse, an urban mobility data platform',text:'A reproducible batch platform with a raw landing zone, schema-driven PySpark validation, partitioned Parquet and Snowflake fact and dimension tables. Airflow runs it with retries, load auditing and a quality gate that stops bad data, benchmarked at 100K and 1M events.',tags:['PySpark','Airflow','Snowflake','Parquet','Docker']},
 {art:'sig',title:'Scalpll, an alpha-signal research platform',text:'A governed, low-frequency signal research platform on live Kite Connect market data, with six strategies, a signal governor, a risk engine and a kill switch. Its validation pipeline covers backtesting, walk-forward analysis, Monte Carlo robustness and leakage audits.',tags:['C#','.NET','PostgreSQL','Blazor','Docker']},
-{art:'dag',title:'sclpl, a pipeline runner for HTTP APIs',text:'A command-line runner that resolves a workflow\u2019s dependency graph and writes results to CSV, JSON, Parquet, Excel or SQLite. A ground-up rewrite fixed four design flaws in the earlier version.',tags:['Python','httpx','typer','pydantic']}
+{art:'dag',url:'https://github.com/sm408/sclpl-api',title:'sclpl, a pipeline runner for HTTP APIs',text:'A command-line runner that resolves a workflow\u2019s dependency graph and writes results to CSV, JSON, Parquet, Excel or SQLite. A ground-up rewrite fixed four design flaws in the earlier version.',tags:['Python','httpx','typer','pydantic']}
 ];
 const skills=[
 ['Languages','Python, SQL, R, Bash, VBA'],
@@ -181,7 +182,7 @@ const skills=[
 ];
 const pills=t=>'<ul class="pills" aria-label="Technologies used">'+t.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 document.getElementById('jobs').innerHTML=jobs.map(j=>'<li><div class="item"><div class="when">'+j.when+'</div><div><h3>'+j.title+'</h3><p>'+j.text+'</p>'+pills(j.tags)+'</div></div></li>').join('');
-document.getElementById('projs').innerHTML=projs.map(p=>'<li><div class="item"><div class="thumb"><svg viewBox="0 0 200 110" role="img" aria-label="Illustration for '+p.title.split(',')[0]+'">'+art[p.art]+'</svg></div><div><h3>'+p.title+'</h3><p>'+p.text+'</p>'+pills(p.tags)+'</div></div></li>').join('');
+document.getElementById('projs').innerHTML=projs.map(p=>'<li><div class="item"><div class="thumb"><svg viewBox="0 0 200 110" role="img" aria-label="Illustration for '+p.title.split(',')[0]+'">'+art[p.art]+'</svg></div><div><h3>'+(p.url?'<a href="'+p.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+p.title+' on GitHub (opens in a new tab)">'+p.title+'<span class="ar" aria-hidden="true">↗</span></a>':p.title)+'</h3><p>'+p.text+'</p>'+pills(p.tags)+'</div></div></li>').join('');
 document.getElementById('skl').innerHTML=skills.map(s=>'<div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
 const spot=document.querySelector('.spot');
 if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{spot.style.setProperty('--x',e.clientX+'px');spot.style.setProperty('--y',e.clientY+'px')},{passive:true});
